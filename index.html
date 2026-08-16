@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apartment Complaint Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Apartment Complaint Management</h1>
+        <p>Report and track your apartment or PG complaints</p>
+    </header>
+
+    <main>
+
+        <!-- Complaint Form -->
+        <section class="form-section">
+
+            <h2>Submit a Complaint</h2>
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label>Resident Name</label>
+                    <input type="text" id="residentName" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Room / Flat Number</label>
+                    <input type="text" id="roomNumber" placeholder="Example: A-204">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Information</label>
+                    <input type="text" id="contact" placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Complaint Category</label>
+
+                    <select id="category">
+                        <option value="">Select Category</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Security">Security</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Describe your problem"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Priority</label>
+
+                    <select id="priority">
+                        <option value="">Select Priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Information</label>
+
+                    <textarea id="additionalInfo"
+                        placeholder="Enter any additional information"></textarea>
+                </div>
+
+                <button type="submit">Submit Complaint</button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <!-- Complaint List -->
+        <section class="complaints-section">
+
+            <h2>Submitted Complaints</h2>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by name or room..."
+                >
+
+                <select id="statusFilter">
+
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+                <select id="categoryFilter">
+
+                    <option value="All">All Categories</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Internet">Internet</option>
+                    <option value="Housekeeping">Housekeeping</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Security">Security</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div id="complaintList"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Complaint Details Popup -->
+
+    <div id="detailsModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2>Complaint Details</h2>
+
+            <div id="complaintDetails"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
